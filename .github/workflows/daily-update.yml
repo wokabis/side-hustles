@@ -1,0 +1,67 @@
+name: Daily research and content update
+
+on:
+  schedule:
+    - cron: "17 5 * * *"   # every day at 05:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write            # lets this job trigger the deploy workflow
+
+concurrency:
+  group: daily-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Fetch frontend analytics (GoatCounter, optional)
+        run: npm run analytics
+        env:
+          GOATCOUNTER_SITE: ${{ vars.GOATCOUNTER_SITE }}
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+
+      - name: Research and write new content (anonymous LLM endpoints)
+        run: npm run daily
+        env:
+          KILO_API_KEY: ${{ secrets.KILO_API_KEY }}
+          APISFREELLM_API_KEY: ${{ secrets.APISFREELLM_API_KEY }}
+          VLM_API_KEY: ${{ secrets.VLM_API_KEY }}
+          OVH_API_KEY: ${{ secrets.OVH_API_KEY }}
+
+      - name: Quality gate (build + SEO checks)
+        run: |
+          OWNER="${GITHUB_REPOSITORY_OWNER,,}"; REPO="${GITHUB_REPOSITORY#*/}"
+          if [ "${REPO,,}" = "$OWNER.github.io" ]; then BP=""; else BP="/$REPO"; fi
+          export NEXT_PUBLIC_BASE_PATH="$BP" NEXT_PUBLIC_SITE_URL="https://$OWNER.github.io$BP"
+          npm run build
+          npm run seo:check
+
+      - name: Commit changes
+        id: commit
+        run: |
+          git config user.name "daily-update-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data public/images reports
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "chore: daily content update $(date -u +%F)"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Trigger deploy (pushes made with GITHUB_TOKEN do not start other workflows)
+        if: steps.commit.outputs.changed == 'true'
+        run: gh workflow run deploy.yml --ref "${{ github.ref_name }}"
+        env:
+          GH_TOKEN: ${{ github.token }}
