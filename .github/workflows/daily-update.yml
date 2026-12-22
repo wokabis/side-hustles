@@ -30,7 +30,7 @@ jobs:
           GOATCOUNTER_SITE: ${{ vars.GOATCOUNTER_SITE }}
           GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
 
-      - name: Research and write new content (anonymous LLM endpoints)
+      - name: Research and write new content (LLM endpoints)
         run: npm run daily
         env:
           KILO_API_KEY: ${{ secrets.KILO_API_KEY }}
