@@ -144,5 +144,75 @@
     "image": "/images/articles/how-to-land-your-first-paid-side-hustle-gig.jpg",
     "published": "2026-12-27",
     "updated": "2026-12-27"
+  },
+  {
+    "slug": "beginner-s-guide-to-side-hustle-taxes",
+    "title": "Beginner's Guide to Side Hustle Taxes",
+    "description": "Learn what side hustle income means for taxes, what you owe, and how to file as a beginner. Covers basic forms, deductions, and estimated payments.",
+    "keywords": [
+      "side hustle taxes",
+      "self-employment tax",
+      "Schedule C",
+      "estimated tax payments",
+      "tax deductions"
+    ],
+    "intro": "Side hustle income is usually self-employment income. That means you may owe income tax and self-employment tax. This guide explains the basics so you can plan ahead and file with confidence.",
+    "sections": [
+      {
+        "heading": "What counts as side hustle income",
+        "paragraphs": [
+          "If you earn money from freelancing, gig apps, selling goods, or consulting, it generally counts as self-employment income. It does not matter if it is your main job or a weekend project.",
+          "You usually report profit, not total revenue. Profit is what you earn after subtracting allowable business expenses."
+        ]
+      },
+      {
+        "heading": "What taxes you may owe",
+        "paragraphs": [
+          "You may owe federal income tax based on your total income and filing status. You may also owe self-employment tax, which covers Social Security and Medicare contributions.",
+          "If you expect to owe a certain amount when you file, you may need to make estimated tax payments during the year. This helps avoid underpayment penalties."
+        ]
+      },
+      {
+        "heading": "Common forms and paperwork",
+        "paragraphs": [
+          "Many side hustlers file Schedule C with their Form 1040 to report business profit or loss. Schedule SE is used to figure self-employment tax.",
+          "Clients or platforms may send forms like 1099-NEC or 1099-K. Even if you do not receive a form, you still must report taxable income."
+        ]
+      },
+      {
+        "heading": "Deductions that can lower your bill",
+        "paragraphs": [
+          "Ordinary and necessary business expenses can reduce your profit. Examples include supplies, software, mileage, and a portion of home office costs if you qualify.",
+          "Keep receipts, mileage logs, and bank records. Good records make filing easier and support your deductions if questions arise."
+        ]
+      },
+      {
+        "heading": "How to file and stay organized",
+        "paragraphs": [
+          "You can file using tax software, with a tax professional, or by hand if you prefer. Start early so you have time to gather documents and ask questions.",
+          "Set aside a percentage of each payment for taxes, track income monthly, and review your plan each quarter. Small habits reduce stress at tax time."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Do I have to report side hustle income if it is small?",
+        "a": "Yes. Taxable income generally must be reported even if the amount is small or you did not receive a tax form."
+      },
+      {
+        "q": "What is self-employment tax?",
+        "a": "It is the Social Security and Medicare tax that self-employed people pay on net earnings from self-employment."
+      },
+      {
+        "q": "Can I deduct expenses for my side hustle?",
+        "a": "Yes, if they are ordinary and necessary for your business and you have records to support them."
+      }
+    ],
+    "relatedIdeas": [
+      "freelancing",
+      "selling-online"
+    ],
+    "published": "2026-12-28",
+    "updated": "2026-12-28"
   }
 ]
